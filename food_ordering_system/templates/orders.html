@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Orders</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial;
+            background:linear-gradient(135deg,#5f0a87,#a4508b);
+        }
+
+        h2{
+            text-align:center;
+            color:white;
+            margin-top:30px;
+            font-size:34px;
+        }
+
+        .container{
+            width:70%;
+            margin:30px auto;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            margin:15px 0;
+            border-radius:15px;
+            box-shadow:0px 10px 25px rgba(0,0,0,0.3);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:scale(1.02);
+        }
+
+        .top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .food{
+            font-size:22px;
+            font-weight:bold;
+            color:#5f0a87;
+        }
+
+        .price{
+            font-size:18px;
+            color:#444;
+            margin-top:5px;
+        }
+
+        .tag{
+            background:linear-gradient(to right,#7b2cbf,#c77dff);
+            color:white;
+            padding:8px 12px;
+            border-radius:8px;
+            font-size:13px;
+        }
+
+        /* BUTTONS */
+        .buttons{
+            margin-top:15px;
+        }
+
+        .btn{
+            text-decoration:none;
+            padding:10px 14px;
+            color:white;
+            border-radius:8px;
+            margin-right:10px;
+            font-size:14px;
+            display:inline-block;
+        }
+
+        .edit{
+            background:#5f0a87;
+        }
+
+        .delete{
+            background:#e63946;
+        }
+
+        .btn:hover{
+            opacity:0.85;
+        }
+
+        .empty{
+            text-align:center;
+            color:white;
+            font-size:20px;
+            margin-top:50px;
+        }
+
+        /* TOTAL BOX */
+        .total-box{
+            width:320px;
+            margin:40px auto;
+            background:white;
+            padding:25px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0px 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .total-title{
+            font-size:20px;
+            color:#5f0a87;
+            font-weight:bold;
+        }
+
+        .total-amount{
+            font-size:35px;
+            color:#7b2cbf;
+            margin-top:10px;
+            font-weight:bold;
+        }
+
+        .back-btn{
+            display:block;
+            width:200px;
+            margin:30px auto;
+            text-align:center;
+            padding:12px;
+            background:white;
+            color:#5f0a87;
+            text-decoration:none;
+            border-radius:12px;
+            font-weight:bold;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-btn:hover{
+            transform:scale(1.05);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>📦 Your Orders</h2>
+
+<div class="container">
+
+{% if orders %}
+
+    {% for o in orders %}
+
+    <div class="card">
+
+        <div class="top">
+
+            <div>
+                <div class="food">🍔 {{o.food}}</div>
+                <div class="price">Rs {{o.price}}</div>
+            </div>
+
+            <div class="tag">
+                Order Placed ✔
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <a class="btn edit"
+               href="/edit_order/{{o._id}}">
+               ✏ Edit
+            </a>
+
+            <a class="btn delete"
+               href="/delete_order/{{o._id}}">
+               ❌ Delete
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty">
+        😢 No Orders Yet
+    </div>
+
+{% endif %}
+
+</div>
+
+<!-- TOTAL BILL -->
+
+<div class="total-box">
+
+    <div class="total-title">
+        💳 Total Bill
+    </div>
+
+    <div class="total-amount">
+        Rs {{total}}
+    </div>
+
+</div>
+
+<a class="back-btn" href="/menu">
+    🍔 Back to Menu
+</a>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Food Menu</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            font-size: 32px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 30px auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            width: 250px;
+            margin: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .food-icon {
+            font-size: 40px;
+        }
+
+        .name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #5f0a87;
+            margin: 10px 0;
+        }
+
+        .price {
+            color: #444;
+            margin-bottom: 10px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 10px 15px;
+            background: linear-gradient(to right, #7b2cbf, #c77dff);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        a:hover {
+            background: linear-gradient(to right, #5a189a, #9d4edd);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🍔 Food Menu</h2>
+
+    <div class="container">
+
+        {% for f in foods %}
+
+        <div class="card">
+
+            <div class="food-icon">🍽️</div>
+
+            <div class="name">{{ f.name }}</div>
+
+            <div class="price">Rs {{ f.price }}</div>
+
+            <a href="{{ url_for('order', id=f['_id']) }}">
+                Order Now
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>

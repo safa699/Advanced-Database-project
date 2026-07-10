@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Food Ordering System</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial;
+
+            /* FOOD + DRINK BACKGROUND COLLAGE */
+            background:
+            linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+            url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe') center/cover fixed;
+        }
+
+        /* floating food emojis */
+        .emoji{
+            position:absolute;
+            font-size:40px;
+            opacity:0.3;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .e1{ top:10%; left:10%; }
+        .e2{ top:20%; left:80%; }
+        .e3{ top:70%; left:15%; }
+        .e4{ top:80%; left:85%; }
+        .e5{ top:50%; left:50%; }
+
+        @keyframes float{
+            0%{transform:translateY(0);}
+            50%{transform:translateY(-25px);}
+            100%{transform:translateY(0);}
+        }
+
+        /* main box */
+        .box{
+            position:relative;
+            z-index:2;
+            background: rgba(255,255,255,0.93);
+            width:60%;
+            margin:120px auto;
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0px 10px 30px rgba(0,0,0,0.4);
+            backdrop-filter: blur(6px);
+        }
+
+        h1{
+            color:#3b0a57;;
+            font-size:38px;
+        }
+
+        p{
+            font-size:18px;
+            color:#444;
+        }
+
+        a{
+            display:inline-block;
+            padding:12px 25px;
+            margin:10px;
+            background: linear-gradient(to right, #d266ea, #764ba2);
+            color:rgb(255, 255, 255);
+            text-decoration:none;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        a:hover{
+            transform:scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- floating emojis (food + drinks vibe) -->
+<div class="emoji e1">🍔</div>
+<div class="emoji e2">🍕</div>
+<div class="emoji e3">🍹</div>
+<div class="emoji e4">🥤</div>
+<div class="emoji e5">🍟</div>
+
+<div class="box">
+    <h1>🍔 Online Food Ordering System</h1>
+    <p>Fresh food, cold drinks & fast delivery 🚀</p>
+
+    <a href="/register">Register</a>
+    <a href="/login">Login</a>
+
+</div>
+
+
+</body>
+</html>
